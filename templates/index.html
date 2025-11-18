@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcribe - AI Audio Transcription</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="#6366F1"/>
+                    <path d="M16 10C13.7909 10 12 11.7909 12 14V18C12 20.2091 13.7909 22 16 22C18.2091 22 20 20.2091 20 18V14C20 11.7909 18.2091 10 16 10Z" fill="white"/>
+                    <path d="M22 18C22 21.3137 19.3137 24 16 24C12.6863 24 10 21.3137 10 18H8C8 22.4183 11.5817 26 16 26C20.4183 26 24 22.4183 24 18H22Z" fill="white"/>
+                </svg>
+                <span class="logo-text">Transcribe</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link">Features</a>
+                <a href="#" class="nav-link">Pricing</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <div class="hero">
+                <h1 class="hero-title">Transcribe Audio with AI</h1>
+                <p class="hero-subtitle">Powered by OpenAI Whisper Large V3. Convert audio to text with incredible accuracy.</p>
+            </div>
+
+            <div class="upload-section">
+                <div class="tabs">
+                    <button class="tab-button active" data-tab="youtube">YouTube URL</button>
+                    <button class="tab-button" data-tab="file">Upload File</button>
+                </div>
+
+                <div class="tab-content active" id="youtube-tab">
+                    <div class="upload-area youtube-area">
+                        <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                        <h3 class="upload-title">Paste YouTube URL</h3>
+                        <p class="upload-description">Enter a YouTube video URL to transcribe its audio</p>
+                        <div class="youtube-warning" id="youtube-warning">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            <span>⚠️ YouTube downloads require cookies for authentication. See <a href="COOKIES_SETUP.md" target="_blank" style="color: #6366F1; text-decoration: underline;">COOKIES_SETUP.md</a> for setup instructions.</span>
+                        </div>
+                        <input 
+                            type="url" 
+                            id="youtube-url" 
+                            class="url-input" 
+                            placeholder="https://www.youtube.com/watch?v=..."
+                        >
+                        <button class="transcribe-button" id="transcribe-youtube">
+                            <span class="button-text">Transcribe</span>
+                            <svg class="button-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="file-tab">
+                    <div class="upload-area file-area">
+                        <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3 class="upload-title">Upload Audio File</h3>
+                        <p class="upload-description">Support for MP3, WAV, M4A, FLAC, and more</p>
+                        <input 
+                            type="file" 
+                            id="audio-file" 
+                            class="file-input" 
+                            accept="audio/*"
+                            hidden
+                        >
+                        <label for="audio-file" class="file-label">
+                            <span class="file-label-text">Choose file or drag and drop</span>
+                            <span class="file-label-hint">Max file size: 500MB</span>
+                        </label>
+                        <div class="file-info" id="file-info" style="display: none;">
+                            <span class="file-name" id="file-name"></span>
+                            <button class="file-remove" id="file-remove">×</button>
+                        </div>
+                        <button class="transcribe-button" id="transcribe-file" style="display: none;">
+                            <span class="button-text">Transcribe</span>
+                            <svg class="button-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="language-selector">
+                    <label for="language" class="language-label">Language (optional)</label>
+                    <select id="language" class="language-select">
+                        <option value="">Auto-detect</option>
+                        <option value="en">English</option>
+                        <option value="ru">Russian</option>
+                        <option value="kk">Kazakh</option>
+                        <option value="de">German</option>
+                        <option value="fr">French</option>
+                        <option value="es">Spanish</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh">Chinese</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="loading-section" id="loading-section" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">Processing audio... This may take a few minutes.</p>
+                <p class="loading-subtext" id="loading-status"></p>
+            </div>
+
+            <div class="result-section" id="result-section" style="display: none;">
+                <div class="result-header">
+                    <h2 class="result-title">Transcription</h2>
+                    <div class="result-actions">
+                        <button class="action-button" id="copy-button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy
+                        </button>
+                        <button class="action-button" id="download-button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-content" id="result-content"></div>
+            </div>
+
+            <div class="error-section" id="error-section" style="display: none;">
+                <div class="error-content">
+                    <svg class="error-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <p class="error-text" id="error-text"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by OpenAI Whisper Large V3</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
